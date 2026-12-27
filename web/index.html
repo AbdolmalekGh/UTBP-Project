@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d58">
+  <meta name="description" content="Interactive two-dimensional heat diffusion simulator.">
+  <title>UTBP — Heat Diffusion Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="mark">U</span><span><b>UTBP</b><small data-i="subtitle">Heat Diffusion Lab</small></span></a>
+  <nav><a href="https://github.com/AbdolmalekGh/UTBP-Project" target="_blank" rel="noreferrer">GitHub ↗</a><button id="language" class="quiet">فارسی</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">COMPUTATIONAL PHYSICS · INTERACTIVE PROJECT</p>
+    <h1 data-i="title">Two-dimensional heat diffusion</h1>
+    <p class="intro" data-i="intro">Explore heat spreading from a hot square across a metal plate. Adjust the model, step through time and run the required experiments in your browser.</p>
+  </section>
+  <section class="panel">
+    <div class="head"><div><p class="eyebrow">MODEL SETUP</p><h2 data-i="settings">Simulation settings</h2></div><button id="reset" class="secondary" data-i="reset">Reset</button></div>
+    <div class="controls">
+      <label><span data-i="grid">Grid size</span><input id="grid" type="number" min="10" max="100" value="50"></label>
+      <label><span data-i="hot">Hot square</span><input id="hot" type="number" min="1" max="20" value="5"></label>
+      <label><span data-i="lambda">Diffusion parameter (λ)</span><input id="lambda" type="number" min="0.01" max="0.25" step="0.01" value="0.20"></label>
+      <label><span data-i="steps">Time steps</span><input id="steps" type="number" min="1" max="5000" value="500"></label>
+    </div>
+    <div class="toolbar">
+      <button id="run" class="primary" data-i="run">Run simulation</button>
+      <button id="one" class="secondary" data-i="one">+1 step</button>
+      <button id="play" class="secondary" data-i="play">Play</button>
+      <button id="pause" class="quiet" data-i="pause">Pause</button>
+      <button id="png" class="quiet" data-i="png">Save PNG</button>
+      <span class="status" id="status">Ready</span>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="panel">
+      <div class="head"><div><p class="eyebrow">VISUALIZATION</p><h2 data-i="visual">Temperature field</h2></div><span class="pill"><span data-i="step">Step</span> <b id="stepNow">0</b></span></div>
+      <canvas id="heatmap" width="600" height="600" aria-label="Heat distribution map"></canvas>
+      <div class="legend"><span>20 °C</span><i></i><span>100 °C</span></div>
+      <label class="timeline"><span data-i="time">Time navigation</span><input id="range" type="range" min="0" max="500" value="0"><small>0 <span id="rangeEnd">0</span></small></label>
+    </div>
+    <aside class="panel metrics">
+      <p class="eyebrow">LIVE READOUT</p><h2 data-i="metrics">Temperature metrics</h2>
+      <div class="metric"><span data-i="max">Maximum</span><b id="max">100.00 °C</b></div>
+      <div class="metric"><span data-i="mean">Average</span><b id="mean">20.80 °C</b></div>
+      <div class="metric"><span data-i="min">Minimum</span><b id="min">20.00 °C</b></div>
+      <div class="formula"><small>EXPLICIT FIVE-POINT STENCIL</small><code>Tⁿ⁺¹ = Tⁿ + λ(Σ neighbours − 4Tⁿ)</code></div>
+      <p class="note" data-i="fixed">Boundary: 20 °C</p>
+    </aside>
+  </section>
+  <section class="panel">
+    <div class="head"><div><p class="eyebrow">ASSIGNMENT REQUIREMENTS</p><h2 data-i="experiments">Required experiments</h2></div><button id="all" class="primary" data-i="all">Run all experiments</button></div>
+    <div class="experiment-grid">
+      <article><span>01</span><h3 data-i="e1">Effect of time</h3><p data-i="e1d">Steps 1, 100, 300 and 500</p><button data-exp="1" class="secondary" data-i="runexp">Run experiment</button></article>
+      <article><span>02</span><h3 data-i="e2">Effect of λ</h3><p data-i="e2d">λ = 0.05, 0.10, 0.20 and 0.24</p><button data-exp="2" class="secondary" data-i="runexp">Run experiment</button></article>
+      <article><span>03</span><h3 data-i="e3">Hot-region size</h3><p data-i="e3d">Hot squares 3×3, 5×5 and 9×9</p><button data-exp="3" class="secondary" data-i="runexp">Run experiment</button></article>
+      <article><span>04</span><h3 data-i="e4">Grid dimensions</h3><p data-i="e4d">Compare 30×30 and 50×50</p><button data-exp="4" class="secondary" data-i="runexp">Run experiment</button></article>
+    </div>
+    <div id="results" class="results" hidden><div class="head"><h3 data-i="results">Experiment results</h3><button id="csv" class="secondary" data-i="csv">Download CSV</button></div><div id="table" class="table-wrap"></div></div>
+  </section>
+  <footer><span>UTBP-Project · 2D Heat Diffusion</span><span><a href="https://github.com/AbdolmalekGh/UTBP-Project">Source code</a> · <a href="../README.md" data-i="docs">Project documentation</a></span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
