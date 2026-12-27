@@ -36,13 +36,24 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Build PDF report
         run: python report/build_pdf.py
-      - name: Commit generated deliverables
+      - name: Commit generated deliverables without racing concurrent pushes
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results report/report.pdf
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --mixed origin/main
+            git add results report/report.pdf
+            if git diff --cached --quiet; then
+              echo "Generated deliverables are already up to date."
+              exit 0
+            fi
             git commit -m "Update experiment figures and PDF report"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Concurrent main update detected; retrying on newest main (attempt $attempt)."
+          done
+          echo "Could not publish generated deliverables after three attempts."
+          exit 1
