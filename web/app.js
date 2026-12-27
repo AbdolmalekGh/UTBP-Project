@@ -18,7 +18,8 @@ function status(t){el("status").textContent=t}
 function build(a){s.lambda=a.l;s.targetSteps=a.steps;s.frames=[init(a.n,a.h)];frame(0)}
 function runMain(){try{const a=settings();check(a);halt();build(a);status("Running · 0 / "+a.steps+" steps");startPlayback()}catch(e){status(e.message)}}
 function one(){try{const a=settings();check(a);halt();if(!s.frames.length)s.frames=[init(a.n,a.h)];s.frames=s.frames.slice(0,s.at+1);s.lambda=a.l;if(!s.targetSteps)s.targetSteps=a.steps;s.frames.push(next(s.frames[s.at],a.l));frame(s.frames.length-1);status("Step "+s.at)}catch(e){status(e.message)}}
-function startPlayback(){if(!s.targetSteps)return;halt();if(s.at>=s.targetSteps)frame(0);s.timer=setInterval(()=>{if(s.at>=s.targetSteps){halt();status("Completed · "+s.targetSteps+" steps");return}if(s.at<s.frames.length-1){frame(s.at+1)}else{s.frames.push(next(s.frames[s.at],s.lambda));frame(s.at+1)}status("Running · "+s.at+" / "+s.targetSteps+" steps")},60)}\nfunction play(){if(!s.targetSteps){runMain();return}startPlayback()}
+function startPlayback(){if(!s.targetSteps)return;halt();if(s.at>=s.targetSteps)frame(0);s.timer=setInterval(()=>{if(s.at>=s.targetSteps){halt();status("Completed · "+s.targetSteps+" steps");return}if(s.at<s.frames.length-1){frame(s.at+1)}else{s.frames.push(next(s.frames[s.at],s.lambda));frame(s.at+1)}status("Running · "+s.at+" / "+s.targetSteps+" steps")},60)}
+function play(){if(!s.targetSteps){runMain();return}startPlayback()}
 function reset(){halt();el("grid").value=50;el("hot").value=5;el("lambda").value=".20";el("steps").value=500;s.frames=[init(50,5)];s.at=0;s.lambda=.20;s.targetSteps=0;frame(0);el("results").hidden=true;status("Ready")}
 function exp1(a){const z=run(init(50,5),a.l,Math.max(500,a.steps),[1,100,300,500]);return [1,100,300,500].map(k=>({step:k,...stats(z.found[k])}))}
 function exp2(a){return [.05,.10,.20,.24].map(l=>({lambda:l,...stats(run(init(50,5),l,Math.max(500,a.steps)).grid)}))}
